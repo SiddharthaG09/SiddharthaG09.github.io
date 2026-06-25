@@ -14,6 +14,8 @@ export function useLenis() {
       wheelMultiplier: 1,
       anchors: true,
     })
+    // handle for debugging and scripted scrolling (e.g. browser QA)
+    ;(window as Window & { __lenis?: Lenis }).__lenis = lenis
 
     let rafId: number
     function raf(time: number) {
