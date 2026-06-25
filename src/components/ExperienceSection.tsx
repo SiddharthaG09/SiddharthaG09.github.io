@@ -6,7 +6,7 @@ export function ExperienceSection() {
   return (
     <section id="experience" className="scroll-mt-24 bg-bg2 py-32">
       <div className="container-max">
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.7fr] lg:gap-20">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_1.7fr] lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <Reveal>
               <p className="eyebrow">Experience</p>

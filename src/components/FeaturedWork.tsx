@@ -34,7 +34,7 @@ function MetricPanel({ project }: { project: Project }) {
 function FeaturedPanel({ project, index }: { project: Project; index: number }) {
   const flip = index % 2 === 1
   return (
-    <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <article className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <div className={flip ? 'lg:order-2' : ''}>
         <Reveal>
           <p className="eyebrow">

@@ -6,7 +6,7 @@ export function About() {
   return (
     <section id="about" className="scroll-mt-24 bg-bg py-32">
       <div className="container-max">
-        <div className="grid gap-14 lg:grid-cols-2 lg:gap-24">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
             <Reveal>
               <p className="eyebrow">About</p>

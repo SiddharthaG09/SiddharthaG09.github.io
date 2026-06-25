@@ -76,7 +76,7 @@ export function MarqueeBand() {
   return (
     <section className="bg-bg2 py-24" aria-label="Technical building blocks">
       <div className="container-max">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.8fr] lg:gap-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.8fr] lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <Reveal>
               <p className="eyebrow">Under the hood</p>

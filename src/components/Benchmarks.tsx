@@ -124,7 +124,7 @@ export function Benchmarks() {
             workloads, same honest caveats.
           </p>
         </Reveal>
-        <div className="mt-16 grid gap-4 lg:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 gap-4 lg:grid-cols-3">
           {charts.map((c, i) => (
             <Reveal key={c.title} delay={0.08 * i} className="h-full">
               <BarChart chart={c} />

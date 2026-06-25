@@ -70,7 +70,7 @@ export function ProjectGrid() {
             More systems, still moving.
           </h2>
         </Reveal>
-        <div className="mt-14 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           {gridProjects.map((p, i) => (
             <Reveal key={p.slug} delay={0.06 * i} className="h-full">
               <Card project={p} />
