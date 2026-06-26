@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Reveal } from '../lib/motion'
 
 interface Item {
@@ -51,19 +52,20 @@ const columns: { duration: string; items: Item[] }[] = [
 ]
 
 function MarqueeColumn({ duration, items }: { duration: string; items: Item[] }) {
-  // content rendered twice for a seamless -50% translateY loop
+  // content rendered twice for a seamless -50% translateY loop; each li
+  // carries its own mb-3 so the doubled list is exactly two periods
   const doubled = [...items, ...items]
   return (
     <div className="marquee-mask h-[440px] overflow-hidden">
-      <ul className="marquee-col space-y-3" style={{ '--marquee-duration': duration } as React.CSSProperties}>
+      <ul className="marquee-col" style={{ '--marquee-duration': duration } as React.CSSProperties}>
         {doubled.map((item, i) => (
           <li
             key={`${item.text}-${i}`}
             aria-hidden={i >= items.length}
-            className="rounded-xl border border-line bg-bg px-5 py-4"
+            className="mb-3 rounded-xl border border-line bg-bg px-5 py-4"
           >
             <p className="font-mono text-[13px] leading-snug text-ink/80">{item.text}</p>
-            <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/35">{item.from}</p>
+            <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/50">{item.from}</p>
           </li>
         ))}
       </ul>
@@ -73,6 +75,7 @@ function MarqueeColumn({ duration, items }: { duration: string; items: Item[] })
 
 /** Triage's threat-roulette, recast as the technical vocabulary of the repos. */
 export function MarqueeBand() {
+  const [paused, setPaused] = useState(false)
   return (
     <section className="bg-bg2 py-24" aria-label="Technical building blocks">
       <div className="container-max">
@@ -89,9 +92,20 @@ export function MarqueeBand() {
                 No frameworks doing the interesting part. These are the mechanisms inside the nine
                 systems on this page — each one written from the paper, the spec, or the ISA manual.
               </p>
+              <button
+                type="button"
+                aria-pressed={paused}
+                onClick={() => setPaused((p) => !p)}
+                className="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/50 transition-colors duration-300 hover:text-ink"
+              >
+                {paused ? '▶ resume scroll' : '❚❚ pause scroll'}
+              </button>
             </Reveal>
           </div>
-          <div className="marquee-hover-pause grid grid-cols-2 gap-3 md:grid-cols-3">
+          <div
+            className="marquee-hover-pause grid grid-cols-2 gap-3 md:grid-cols-3"
+            style={{ '--marquee-play': paused ? 'paused' : 'running' } as React.CSSProperties}
+          >
             {columns.map((col, i) => (
               <div key={col.duration} className={i === 2 ? 'hidden md:block' : ''}>
                 <MarqueeColumn duration={col.duration} items={col.items} />

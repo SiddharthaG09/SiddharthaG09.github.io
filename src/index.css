@@ -12,6 +12,7 @@
   --color-mint: #4d9375;
   --color-rose: #cb7676;
   --color-amber: #e6cc77;
+  --color-bg3: #111111;
   --color-code: #121212;
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -147,9 +148,11 @@ body::after {
 }
 .marquee-col {
   animation: roulette-scroll var(--marquee-duration, 32s) linear infinite;
+  animation-play-state: var(--marquee-play, running);
   will-change: transform;
 }
-.marquee-hover-pause:hover .marquee-col {
+.marquee-hover-pause:hover .marquee-col,
+.marquee-hover-pause:focus-within .marquee-col {
   animation-play-state: paused;
 }
 .marquee-mask {
