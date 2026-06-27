@@ -32,7 +32,7 @@ export function Contact() {
               GitHub ↗
             </a>
           </div>
-          <p className="mt-8 font-mono text-[13px] text-ink/40">{profile.email}</p>
+          <p className="mt-8 font-mono text-[13px] text-ink/60">{profile.email}</p>
         </Reveal>
       </div>
     </section>

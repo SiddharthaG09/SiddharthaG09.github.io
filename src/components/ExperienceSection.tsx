@@ -29,7 +29,7 @@ export function ExperienceSection() {
                 <article>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-[20px] tracking-tight text-ink">{company.company}</h3>
-                    <p className="font-mono text-[12px] text-ink/40">{company.location}</p>
+                    <p className="font-mono text-[12px] text-ink/55">{company.location}</p>
                   </div>
                   {company.summary && (
                     <p className="mt-2 max-w-xl text-[14px] leading-[1.6] text-ink/50">{company.summary}</p>
@@ -78,7 +78,7 @@ export function ExperienceSection() {
                 <div className="mt-5 grid gap-6 sm:grid-cols-2">
                   {skillGroups.map((g) => (
                     <div key={g.label}>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink/40">{g.label}</p>
+                      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink/55">{g.label}</p>
                       <p className="mt-2 text-[13px] leading-[1.8] text-ink/65">{g.skills.join(' · ')}</p>
                     </div>
                   ))}
