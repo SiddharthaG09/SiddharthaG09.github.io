@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# Portfolio Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My personal portfolio — a single dark page that treats my projects the way a good product site treats a product: real numbers up front, depth one click away.
 
-Currently, two official plugins are available:
+## Why it looks the way it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I wanted the site to feel like [triage-sec.com](https://www.triage-sec.com/): near-black, one restrained copper accent, big quiet typography, and scroll motion that feels expensive without ever hijacking the page. I did a full teardown of that site's shipped CSS/JS before building — the palette (`#0a0a0a` / `#0d0d0d` bands, warm off-white `#f5f4f0`, copper `#dfa684` reserved for data), the expo-out `[.16,1,.3,1]` easing signature, the film-grain overlay, the conic rotating border, the ghost-button wipe — and rebuilt those mechanics from scratch here.
 
-## React Compiler
+The content rule is stricter than the aesthetic one: **every number on the page comes from a committed benchmark, test run, or captured output in the project repos.** The hero terminal shows real `BENCHMARKS.md` tables and real captured UART markers; the benchmark bars are real measured comparisons (37.8M vs 12.8M ops/s; W-TinyLFU 33.1% vs LRU 0.9%; priority inversion 0 vs 7 preemptions). If a repo didn't measure it, the site doesn't claim it.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack and design decisions
 
-## Expanding the Oxlint configuration
+- **Vite + React 19 + TypeScript (strict)** — a static single page; no backend, no CMS.
+- **Tailwind CSS v4** — tokens live in `src/index.css` under `@theme`; there is no `tailwind.config`.
+- **Motion** for scroll-triggered reveals (`whileInView`, animate-once) and the springy scroll-progress hairline.
+- **Lenis** for inertial smooth scrolling, disabled under `prefers-reduced-motion` along with every CSS animation.
+- **All content is data** — `src/data/` holds profile, experience, skills, and the nine project cards as typed objects. Adding a project never touches a component.
+- **No UI/chart libraries** — the terminal, marquees, and benchmark bars are hand-built DOM, which is sort of the point.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+Tradeoffs I accepted: the marquee columns duplicate their DOM for a seamless loop (aria-hidden on the copies); the benchmark charts hard-code their two-bar comparisons rather than reading repo files at build time — honest but manual to update.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Run it
+
+```sh
+npm install
+npm run dev        # dev server on :5173
+npm run build      # typecheck + production build to dist/
+npm run preview    # serve the production build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## What's next
+
+- Deploy (Vercel or GitHub Pages) and add a real `og:image`.
+- Per-project case-study pages once the in-progress repos (sidecache, gridlock, axi-dma-dv, chipshop) get their READMEs and remotes.
+- A build-time script that pulls metric values straight from each repo's `BENCHMARKS.md`, so the site can't drift from the sources.

@@ -17,14 +17,14 @@ function App() {
   return (
     <>
       <a
-        href="#work"
+        href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-bg"
       >
         Skip to content
       </a>
       <ScrollProgress />
       <Nav />
-      <main>
+      <main id="content" tabIndex={-1}>
         <Hero />
         <MarqueeBand />
         <FeaturedWork />
