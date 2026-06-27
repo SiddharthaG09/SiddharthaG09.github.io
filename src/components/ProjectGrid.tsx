@@ -19,7 +19,7 @@ function StatusBadge({ status }: { status: Project['status'] }) {
 
 function Card({ project }: { project: Project }) {
   const body = (
-    <div className="flex h-full min-h-[250px] flex-col justify-between rounded-xl border border-line bg-bg p-6 transition-colors duration-300 group-hover:border-ink/15 group-hover:bg-[#111111]">
+    <div className="flex h-full min-h-[250px] flex-col justify-between rounded-xl border border-line bg-bg2 p-6 transition-colors duration-300 group-hover:border-ink/15 group-hover:bg-bg3">
       <div>
         <div className="flex items-center justify-between">
           <StatusBadge status={project.status} />
@@ -38,12 +38,12 @@ function Card({ project }: { project: Project }) {
       <div className="mt-6">
         <div className="space-y-1">
           {project.metrics.slice(0, 2).map((m) => (
-            <p key={m.label} className="truncate font-mono text-[12px] text-ink/45">
+            <p key={m.label} className="truncate font-mono text-[12px] text-ink/55">
               <span className="text-copper">{m.value}</span> — {m.label.toLowerCase()}
             </p>
           ))}
         </div>
-        <p className="mt-4 border-t border-line pt-3 font-mono text-[11px] text-ink/35">
+        <p className="mt-4 border-t border-line pt-3 font-mono text-[11px] text-ink/50">
           {project.stack.slice(0, 4).join(' · ')}
         </p>
       </div>
@@ -57,7 +57,7 @@ function Card({ project }: { project: Project }) {
       </a>
     )
   }
-  return <div className="group h-full">{body}</div>
+  return <div className="h-full">{body}</div>
 }
 
 export function ProjectGrid() {
@@ -78,11 +78,11 @@ export function ProjectGrid() {
           ))}
           <Reveal delay={0.06 * gridProjects.length} className="h-full">
             <div className="flex h-full min-h-[250px] flex-col justify-center rounded-xl border border-dashed border-ink/15 p-6">
-              <p className="font-mono text-[13px] text-ink/40">
+              <p className="font-mono text-[13px] text-ink/60">
                 <span className="text-mint">❯</span> git init next-system
                 <span className="cursor-blink text-ink/60">▍</span>
               </p>
-              <p className="mt-3 font-mono text-[11px] leading-relaxed text-ink/30">
+              <p className="mt-3 font-mono text-[11px] leading-relaxed text-ink/50">
                 This portfolio is a working directory, not an archive. New repos land here as they
                 clear the bar: a real technical core, real tests, real numbers.
               </p>
