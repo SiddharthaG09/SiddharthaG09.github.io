@@ -12,16 +12,16 @@ const categoryLabel: Record<Project['category'], string> = {
 
 function MetricPanel({ project }: { project: Project }) {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid grid-cols-1 gap-3 min-[440px]:grid-cols-2">
       {project.metrics.map((m, i) => (
         <Reveal key={m.label} delay={0.07 * i} y={16}>
           <div className="h-full rounded-xl border border-line bg-bg2 p-5 transition-colors duration-300 hover:border-ink/15">
             <p
-              className="bg-gradient-to-b from-copper-light via-copper to-copper-dark bg-clip-text font-mono text-[20px] leading-tight tracking-tight text-transparent lg:text-[22px]"
+              className="break-words bg-gradient-to-b from-copper-light via-copper to-copper-dark bg-clip-text font-mono text-[17px] leading-tight tracking-tight text-transparent sm:text-[20px] lg:text-[22px]"
             >
               {m.value}
             </p>
-            <p className="mt-2 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-ink/40">
+            <p className="mt-2 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-ink/55">
               {m.label}
             </p>
           </div>
@@ -48,7 +48,7 @@ function FeaturedPanel({ project, index }: { project: Project; index: number }) 
           <ul className="mt-6 space-y-2.5">
             {project.highlights.slice(0, 3).map((h) => (
               <li key={h} className="flex gap-3 text-[14px] leading-[1.6] text-ink/65">
-                <span className="mt-px shrink-0 text-copper" aria-hidden>
+                <span className="mt-px shrink-0 text-ink/25" aria-hidden>
                   —
                 </span>
                 {h}
