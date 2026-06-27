@@ -56,7 +56,7 @@ function BarChart({ chart }: { chart: Chart }) {
   return (
     <div className="relative flex h-full flex-col rounded-xl border border-line bg-bg p-6">
       <h3 className="font-mono text-[13px] text-ink">{chart.title}</h3>
-      <p className="mt-1 font-mono text-[11px] leading-relaxed text-ink/40">{chart.unit}</p>
+      <p className="mt-1 font-mono text-[11px] leading-relaxed text-ink/55">{chart.unit}</p>
 
       <div className="relative mt-8 flex h-48 items-end justify-center gap-10">
         {/* pulsing copper radial behind the winner */}
@@ -67,6 +67,12 @@ function BarChart({ chart }: { chart: Chart }) {
         />
         {chart.bars.map((bar, i) => {
           const heightPct = Math.max(bar.fraction * 100, 2.5)
+          const barStyle = bar.winner
+            ? {
+                background: WIN_GRADIENT,
+                boxShadow: '0 0 20px #dfa6844d, 0 0 8px #dfa68433',
+              }
+            : { background: '#f5f4f025' }
           return (
             <div key={bar.name} className="relative flex h-full w-20 flex-col items-center justify-end">
               <p
@@ -74,21 +80,18 @@ function BarChart({ chart }: { chart: Chart }) {
               >
                 {bar.display}
               </p>
-              <motion.div
-                initial={reduced ? false : { height: 0 }}
-                whileInView={{ height: `${heightPct}%` }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 1.05, delay: 0.08 * i, ease: EASE }}
-                className="w-full rounded-t-md"
-                style={
-                  bar.winner
-                    ? {
-                        background: WIN_GRADIENT,
-                        boxShadow: '0 0 20px #dfa6844d, 0 0 8px #dfa68433',
-                      }
-                    : { background: '#f5f4f025' }
-                }
-              />
+              {reduced ? (
+                <div className="w-full rounded-t-md" style={{ height: `${heightPct}%`, ...barStyle }} />
+              ) : (
+                <motion.div
+                  initial={{ height: 0 }}
+                  whileInView={{ height: `${heightPct}%` }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 1.05, delay: 0.08 * i, ease: EASE }}
+                  className="w-full rounded-t-md"
+                  style={barStyle}
+                />
+              )}
             </div>
           )
         })}
@@ -103,7 +106,7 @@ function BarChart({ chart }: { chart: Chart }) {
         ))}
       </div>
 
-      <p className="mt-6 border-t border-line pt-4 font-mono text-[10px] leading-relaxed text-ink/35">
+      <p className="mt-6 border-t border-line pt-4 font-mono text-[10px] leading-relaxed text-ink/50">
         {chart.caption}
       </p>
     </div>
