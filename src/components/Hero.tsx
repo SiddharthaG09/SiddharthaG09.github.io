@@ -5,7 +5,7 @@ import { Terminal } from './Terminal'
 const stats = [
   { value: '09', label: 'systems built' },
   { value: '320+', label: 'commits' },
-  { value: '650+', label: 'automated tests' },
+  { value: '750+', label: 'automated tests' },
   { value: '00', label: 'tutorials followed' },
 ]
 

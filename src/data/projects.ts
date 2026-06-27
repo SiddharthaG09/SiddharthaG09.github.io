@@ -16,7 +16,7 @@ export const projects: Project[] = [
     metrics: [
       { label: 'AddCancel throughput, 100k-order book', value: '37.8M ops/s' },
       { label: 'Speedup vs std::map reference', value: '1.9–3.6×' },
-      { label: 'ioc_take latency p50', value: '41 ns' },
+      { label: 'ioc_take latency p50', value: '<42 ns' },
       { label: 'Differential replay ops, zero divergence', value: '~115k' },
     ],
     highlights: [
@@ -47,7 +47,7 @@ export const projects: Project[] = [
       'Per-instruction lockstep co-simulation: PC, instruction word, register writeback, and load/store address compared after every retirement — first mismatch prints a full architectural diff',
       'Full hazard handling: EX/MEM + MEM/WB forwarding with closer-stage priority, load-use bubbles, EX-resolved branches, write-first regfile',
       'Constrained-random instruction streams with reproducible seeds caught a real store-ordering bug during bring-up',
-      'yosys synthesis quantifies the tradeoff: ~13% more cells buys a 10% shorter critical path',
+      'yosys synthesis quantifies the tradeoff: ~13% more cells buys an 88→80-level (~9% shorter) critical path',
     ],
     category: 'hardware',
     githubUrl: 'https://github.com/SiddharthaG09/rv32i-core',
@@ -94,8 +94,7 @@ export const projects: Project[] = [
     highlights: [
       'Systematic crash testing: WAL truncated at every byte boundary near record edges — no panics, synced writes survive, prefix consistency holds',
       'Atomic MANIFEST swap via write-then-rename, with recovery that handles interrupted renames by comparing sequence numbers',
-      'Property-based model testing against a BTreeMap reference found two real bugs during development',
-      'Fault injection caught three real bugs before they ever reached a "release"',
+      'Property-based model testing against a BTreeMap reference found two real bugs during development — including a BTreeMap::range panic on inverted scan bounds',
     ],
     category: 'systems',
     githubUrl: 'https://github.com/SiddharthaG09/lsm-kv',
@@ -134,9 +133,9 @@ export const projects: Project[] = [
     stack: ['C++20', 'CMake', 'GoogleTest'],
     metrics: [
       { label: 'ISCAS-85 circuits placed legally', value: '11/11' },
-      { label: 'c7552 placement (3,512 cells)', value: '~40 ms' },
+      { label: 'c7552 bisection + legalize (3,512 cells)', value: '~40 ms' },
       { label: 'HPWL vs random scatter', value: '7.9× better' },
-      { label: 'Tests passing', value: '55/55' },
+      { label: 'Tests passing', value: '97/97' },
     ],
     highlights: [
       'Full FM implementation with doubly linked gain buckets — not a KL approximation',
@@ -156,7 +155,7 @@ export const projects: Project[] = [
       'A two-channel, dual-clock DMA engine in SystemVerilog: an AXI4-Lite CSR block drives two copy engines across gray-pointer async FIFOs, sharing one burst memory port behind a round-robin arbiter. A shift-and-merge aligner handles arbitrary byte offsets; descriptor mode walks linked chains fetched over the same port it copies through.',
     stack: ['SystemVerilog', 'cocotb', 'Python', 'Verilator'],
     metrics: [
-      { label: 'cocotb test cases passing', value: '30' },
+      { label: 'cocotb test cases passing', value: '39' },
       { label: 'Aligner golden-model checks', value: '192 + 150 random' },
       { label: 'Clock-ratio configs tested', value: 'same / fast / slow / odd' },
     ],
@@ -178,9 +177,9 @@ export const projects: Project[] = [
       'A Zachtronics-style circuit puzzle game built engine-first in TypeScript. Components compile into a flood-routed wire netlist with multi-driver short detection, then a double-buffered, unit-delay synchronous simulator streams 8-bit values deterministically. Solutions round-trip through a binary-gzip-base64url share code.',
     stack: ['TypeScript', 'Vite', 'Vitest', 'fast-check'],
     metrics: [
-      { label: 'Tests across 10 suites', value: '95' },
+      { label: 'Tests across 16 suites', value: '149' },
       { label: 'Component kinds simulated', value: '16' },
-      { label: 'Property-based suites', value: '4' },
+      { label: 'fast-check property tests', value: '4' },
     ],
     highlights: [
       'Double-buffered tick semantics fixed a real value-teleportation bug and make the sim deterministic by construction',
