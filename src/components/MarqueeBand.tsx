@@ -52,20 +52,19 @@ const columns: { duration: string; items: Item[] }[] = [
 ]
 
 function MarqueeColumn({ duration, items }: { duration: string; items: Item[] }) {
-  // content rendered twice for a seamless -50% translateY loop; each li
-  // carries its own mb-3 so the doubled list is exactly two periods
+  // content rendered twice for a seamless -50% translateY loop; the gap is
+  // li padding (not margin — a trailing margin doesn't count toward
+  // scrollHeight, which would leave the loop one gap short and cause a snap)
   const doubled = [...items, ...items]
   return (
     <div className="marquee-mask h-[440px] overflow-hidden">
       <ul className="marquee-col" style={{ '--marquee-duration': duration } as React.CSSProperties}>
         {doubled.map((item, i) => (
-          <li
-            key={`${item.text}-${i}`}
-            aria-hidden={i >= items.length}
-            className="mb-3 rounded-xl border border-line bg-bg px-5 py-4"
-          >
-            <p className="font-mono text-[13px] leading-snug text-ink/80">{item.text}</p>
-            <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/50">{item.from}</p>
+          <li key={`${item.text}-${i}`} aria-hidden={i >= items.length} className="pb-3">
+            <div className="rounded-xl border border-line bg-bg px-5 py-4">
+              <p className="font-mono text-[13px] leading-snug text-ink/80">{item.text}</p>
+              <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/50">{item.from}</p>
+            </div>
           </li>
         ))}
       </ul>
