@@ -15,8 +15,10 @@
   --color-bg3: #111111;
   --color-code: #121212;
 
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* triage-sec's real rendered stack: its Akkurat token is never defined, so
+     the marketing page falls through to the Apple system font; mono is Geist */
+  --font-sans: -apple-system, 'SF Pro Display', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 
 html {
