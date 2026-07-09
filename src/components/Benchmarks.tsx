@@ -14,8 +14,8 @@ interface Chart {
   unit: string
   bars: Bar[]
   caption: string
-  /** Set when a shorter bar is the good one. */
-  lowerIsBetter?: boolean
+  /** Small mint note rendered under the winner's name. */
+  winnerNote?: string
 }
 
 const charts: Chart[] = [
@@ -27,15 +27,17 @@ const charts: Chart[] = [
       { name: 'std::map ref', display: '12.8', fraction: 12.8 / 37.8 },
     ],
     caption: 'Google Benchmark, 2.1M samples, Apple Silicon — orderbook-engine/BENCHMARKS.md',
+    winnerNote: '3.0× faster',
   },
   {
-    title: 'Cache hit ratio under looping',
-    unit: '% hit ratio — gli trace, 500-entry cache',
+    title: 'History scrub-back latency',
+    unit: 'ms — activation LRU hit vs full recompute',
     bars: [
-      { name: 'W-TinyLFU', display: '33.1', fraction: 1, winner: true },
-      { name: 'LRU', display: '0.9', fraction: 0.9 / 33.1 },
+      { name: 'recompute', display: '467.8', fraction: 1 },
+      { name: 'LRU hit', display: '1.3', fraction: 1.3 / 467.8, winner: true },
     ],
-    caption: 'Deterministic replay over the LIRS gli block trace — sidecache',
+    caption: 'Measured through the real WebSocket + ASGI stack — logitscope/docs/PERF.md',
+    winnerNote: '354× faster',
   },
   {
     title: 'Priority inversion bound',
@@ -45,7 +47,7 @@ const charts: Chart[] = [
       { name: 'PI on', display: '0', fraction: 0, winner: true },
     ],
     caption: 'Captured UART markers, QEMU mps2-an385 — cortex-m-rtos',
-    lowerIsBetter: true,
+    winnerNote: 'bounded',
   },
 ]
 
@@ -101,7 +103,7 @@ function BarChart({ chart }: { chart: Chart }) {
         {chart.bars.map((bar) => (
           <p key={bar.name} className="w-20 text-center font-mono text-[11px] text-ink/50">
             {bar.name}
-            {bar.winner && chart.lowerIsBetter && <span className="block text-mint">bounded</span>}
+            {bar.winner && chart.winnerNote && <span className="block text-mint">{chart.winnerNote}</span>}
           </p>
         ))}
       </div>
