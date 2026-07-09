@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { EASE } from '../lib/motion'
 
-type TabId = 'bench' | 'lockstep' | 'uart'
+type TabId = 'bench' | 'lockstep' | 'uart' | 'cuda'
 
 const tabs: { id: TabId; label: string }[] = [
   { id: 'bench', label: 'orderbook — bench' },
   { id: 'lockstep', label: 'rv32i — lockstep' },
   { id: 'uart', label: 'rtos — qemu' },
+  { id: 'cuda', label: 'smolcuda — bench' },
 ]
 
 /* Verbatim ladder-engine rows from orderbook-engine/BENCHMARKS.md. */
@@ -84,10 +85,37 @@ function UartPane() {
   )
 }
 
+/* Numbers from smolcuda/BENCHMARKS.md: M2 Pro, real SmolLM2-135M weights. */
+function CudaPane() {
+  return (
+    <>
+      <p>
+        <span className="text-mint">❯</span>{' '}
+        <span className="text-ink">./bench --model smollm2-135m --threads 8</span>
+      </p>
+      <p className="mt-3 text-ink/55"># CUDA-model kernels on the cpuda emulator, M2 Pro</p>
+      <p>
+        prefill  <span className="text-copper">453.1 tok/s</span>   decode  <span className="text-copper">45.2 tok/s</span>
+        <span className="text-ink/55">  (ring KV cache)</span>
+      </p>
+      <p>
+        fused attention vs naive (seq=128): <span className="text-copper">4,058 ms</span>
+        <span className="text-ink/55"> vs 14,293 ms — </span>
+        <span className="text-mint">3.5× faster</span>
+      </p>
+      <p className="mt-3">
+        parity: kernels ≡ C++ reference ≡ PyTorch golden logits <span className="text-mint">✓</span>
+      </p>
+      <p className="text-ink/55">greedy decode token-for-token identical on real weights</p>
+    </>
+  )
+}
+
 const panes: Record<TabId, () => React.ReactElement> = {
   bench: BenchPane,
   lockstep: LockstepPane,
   uart: UartPane,
+  cuda: CudaPane,
 }
 
 /**
