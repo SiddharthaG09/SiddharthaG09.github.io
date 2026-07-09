@@ -26,8 +26,8 @@ export function About() {
                 <p>
                   The projects on this page share one rule: no tutorials, and no unmeasured claims.
                   If a README says a number, a committed benchmark or test produced it. I like
-                  priority-inversion bugs, cache-eviction papers, and the moment a CPU finally
-                  passes its lockstep diff after a week of red.
+                  priority-inversion bugs, flash-attention tiling tricks, and the moment a CPU
+                  finally passes its lockstep diff after a week of red.
                 </p>
                 <p>
                   Before UT: three state-championship software builds with the Technology Student

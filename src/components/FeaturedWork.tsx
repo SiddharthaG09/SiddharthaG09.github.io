@@ -93,7 +93,7 @@ export function FeaturedWork() {
         <Reveal>
           <p className="eyebrow">Selected work</p>
           <h2 className="mt-4 max-w-2xl text-[32px] leading-[1.1] tracking-[-0.02em] lg:text-[42px]">
-            Four systems, built to be measured.
+            Five systems, built to be measured.
           </h2>
         </Reveal>
         <div className="mt-20 space-y-28 lg:space-y-36">

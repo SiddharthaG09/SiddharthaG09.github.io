@@ -3,9 +3,9 @@ import { profile } from '../data/profile'
 import { Terminal } from './Terminal'
 
 const stats = [
-  { value: '09', label: 'systems built' },
-  { value: '320+', label: 'commits' },
-  { value: '750+', label: 'automated tests' },
+  { value: '10', label: 'systems built' },
+  { value: '550+', label: 'commits' },
+  { value: '1,650+', label: 'automated tests' },
   { value: '00', label: 'tutorials followed' },
 ]
 
@@ -50,9 +50,9 @@ export function Hero() {
           <p className="mt-8 max-w-2xl text-[17px] leading-[1.6] text-ink/60">
             ECE at UT Austin. By day I help bring up first silicon on an analog in-memory-compute
             chip; on my own time I build what's underneath everything else — an order book measured
-            in nanoseconds, a pipelined CPU verified in lockstep against its own golden model, a
-            kernel that switches tasks in 13 instructions. Every number on this page comes from a
-            committed benchmark or test.
+            in nanoseconds, a pipelined CPU verified in lockstep against its own golden model,
+            CUDA-style LLM kernels on an emulator I built to run them. Every number on this page
+            comes from a committed benchmark or test.
           </p>
         </Reveal>
 

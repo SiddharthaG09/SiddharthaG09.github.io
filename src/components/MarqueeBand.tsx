@@ -11,10 +11,10 @@ const columns: { duration: string; items: Item[] }[] = [
     duration: '38s',
     items: [
       { text: 'Gray-coded async FIFOs, 2-flop sync', from: 'axi-dma-dv' },
+      { text: 'CDC proved by k-induction, depth 12', from: 'axi-dma-dv' },
+      { text: '51-mutant campaign scoring the bench itself', from: 'axi-dma-dv' },
+      { text: 'Formal CSR decode counterexample in <1 s', from: 'axi-dma-dv' },
       { text: 'EX/MEM forwarding, closer-stage priority', from: 'rv32i-core' },
-      { text: 'Round-robin arbiter, no-starvation bound', from: 'axi-dma-dv' },
-      { text: 'Shift-and-merge byte aligner, any offset', from: 'axi-dma-dv' },
-      { text: 'Reactive AXI-Lite BFMs with fault ranges', from: 'axi-dma-dv' },
       { text: 'Constrained-random instruction streams', from: 'rv32i-core' },
       { text: 'Load-use stalls with bubble injection', from: 'rv32i-core' },
       { text: 'Lockstep diff vs golden-model ISS', from: 'rv32i-core' },
@@ -32,19 +32,19 @@ const columns: { duration: string; items: Item[] }[] = [
       { text: 'Atomic MANIFEST write-then-rename', from: 'lsm-kv' },
       { text: 'Slab pool, 40 bytes per order', from: 'orderbook-engine' },
       { text: 'Occupancy-bitmap best-price scan', from: 'orderbook-engine' },
-      { text: 'Intrusive FIFO queues, 32-bit links', from: 'orderbook-engine' },
+      { text: 'Differential replay, 115k ops vs std::map', from: 'orderbook-engine' },
     ],
   },
   {
     duration: '34s',
     items: [
+      { text: 'Online-softmax fused flash attention', from: 'smolcuda' },
+      { text: 'One OS thread per CUDA thread, real barriers', from: 'smolcuda' },
+      { text: 'vLLM-style paged KV cache, freelist pages', from: 'smolcuda' },
+      { text: 'Logit-lens hooks on every decoder layer', from: 'logitscope' },
+      { text: 'f16+gzip binary wire protocol, 5.2× smaller', from: 'logitscope' },
+      { text: 'PathFinder negotiation, overflow 20 → 0', from: 'gridlock' },
       { text: 'FM gain buckets with best-prefix rollback', from: 'gridlock' },
-      { text: 'Recursive min-cut bisection placement', from: 'gridlock' },
-      { text: 'Incremental HPWL, oracle-property-tested', from: 'gridlock' },
-      { text: 'Count-min sketch, 4-bit saturating counters', from: 'sidecache' },
-      { text: 'Doorkeeper Bloom filter admission', from: 'sidecache' },
-      { text: 'Differential replay, 115k ops vs std::map', from: 'orderbook-engine' },
-      { text: 'proptest vs BTreeMap reference model', from: 'lsm-kv' },
       { text: 'Double-buffered tick semantics', from: 'chipshop' },
       { text: 'FSRS-4.5 update equations, 19 weights', from: 'neetcode-tracker' },
     ],
@@ -88,7 +88,7 @@ export function MarqueeBand() {
                 first principles.
               </h2>
               <p className="mt-5 max-w-sm text-[15px] leading-[1.6] text-ink/55">
-                No frameworks doing the interesting part. These are the mechanisms inside the nine
+                No frameworks doing the interesting part. These are the mechanisms inside the ten
                 systems on this page — each one written from the paper, the spec, or the ISA manual.
               </p>
               <button
