@@ -34,7 +34,7 @@ npm run build      # typecheck + production build to dist/
 npm run preview    # serve the production build
 ```
 
-Live at [siddharthag09.github.io](https://siddharthag09.github.io/), deployed by GitHub Actions on every push to main.
+Live at [siddguntupalli.com](https://siddguntupalli.com/), served by a Cloudflare Worker (static assets plus an edge redirect that forces https and folds www into the apex). `npm run deploy` builds and ships it. The GitHub Pages mirror still redeploys on every push.
 
 ## What's next
 
