@@ -85,21 +85,21 @@ function UartPane() {
   )
 }
 
-/* Numbers from smolcuda/BENCHMARKS.md: M2 Pro, real SmolLM2-135M weights. */
+/* Numbers from smolcuda/BENCHMARKS.md — reference path vs emulated kept distinct. */
 function CudaPane() {
   return (
     <>
       <p>
         <span className="text-mint">❯</span>{' '}
-        <span className="text-ink">./bench --model smollm2-135m --threads 8</span>
+        <span className="text-ink">./build/smolcuda bench tokens</span>
       </p>
-      <p className="mt-3 text-ink/55"># CUDA-model kernels on the cpuda emulator, M2 Pro</p>
+      <p className="mt-3 text-ink/55"># reference path (threaded C++), real SmolLM2-135M weights, M2 Pro</p>
       <p>
-        prefill  <span className="text-copper">453.1 tok/s</span>   decode  <span className="text-copper">45.2 tok/s</span>
-        <span className="text-ink/55">  (ring KV cache)</span>
+        prefill  <span className="text-copper">453.1 tok/s</span>   decode  <span className="text-copper">45.6 tok/s</span>
+        <span className="text-ink/55">  (8 threads)</span>
       </p>
       <p>
-        fused attention vs naive (seq=128): <span className="text-copper">4,058 ms</span>
+        fused attention vs naive, emulated (seq=128): <span className="text-copper">4,058 ms</span>
         <span className="text-ink/55"> vs 14,293 ms — </span>
         <span className="text-mint">3.5× faster</span>
       </p>

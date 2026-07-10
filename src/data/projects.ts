@@ -65,11 +65,11 @@ export const projects: Project[] = [
       { label: 'Regression runs green', value: '480/480' },
       { label: 'Real RTL bugs found by the bench', value: '7' },
       { label: 'Functional coverage bins closed', value: '69/69' },
-      { label: 'Mutation kill rate (excl. equivalents)', value: '38/51 · 83%' },
+      { label: 'Mutation kill rate (excl. equivalents)', value: '38/46 · 83%' },
     ],
     highlights: [
       'Async-FIFO CDC prim proved by k-induction (depth 12) under free-running clocks via clk2fflogic, including 2-symbol data integrity with a solver-chosen anyconst slot index',
-      'Mutation campaign of 51 hand-picked RTL mutants scores the bench itself — every survivor triaged: 5 proven equivalent, 3 killable only by formal, 3 invisible without metastability modeling',
+      'Mutation campaign of 51 hand-picked RTL mutants scores the bench itself — every survivor triaged: 5 proven equivalent, 3 killable only by formal, 3 invisible without metastability modeling, 2 fairness holes named as future work',
       'Formal CSR decode property written from the register map (not the RTL) found the bug simulation missed: unaligned addresses aliasing onto channel registers',
       'Full pyuvm bench: reactive memory slave with backpressure profiles and error injection, scoreboard shadowing the CSR bus against a pytest-verified Python reference model',
     ],
@@ -86,7 +86,7 @@ export const projects: Project[] = [
       'A transformer inference engine for SmolLM2-135M written in the CUDA programming model — grids, blocks, shared memory, __syncthreads__ — running on cpuda, a CPU emulator of that execution model built first because no GPU was available. Kernels cover tiled GEMM, online softmax, fused flash-style attention, RoPE, GQA, and ring/paged KV caches.',
     stack: ['C++20', 'CUDA programming model', 'CMake', 'GoogleTest', 'Python'],
     metrics: [
-      { label: 'Prefill, 8 threads (M2 Pro)', value: '453 tok/s' },
+      { label: 'Prefill, threaded C++ path, 8 threads', value: '453 tok/s' },
       { label: 'Fused vs naive attention (emulated)', value: '3.5×' },
       { label: 'Paged KV cache overhead vs ring', value: '1.1%' },
       { label: 'GoogleTest cases via ctest', value: '175' },
@@ -113,7 +113,7 @@ export const projects: Project[] = [
       { label: 'Scrub-back: LRU hit vs recompute', value: '354× faster' },
       { label: 'Prefill throughput (135M, MPS)', value: '3,842 tok/s' },
       { label: 'Wire payload vs JSON, per token', value: '5.2× smaller' },
-      { label: 'Tests across pytest, vitest, Playwright', value: '204' },
+      { label: 'Tests across pytest, vitest, Playwright', value: '206' },
     ],
     highlights: [
       "Hand-rolled generation loop that owns the KV cache — model.generate() bypassed so capture hooks, forced tokens for forking, and per-token streaming all work",
@@ -187,7 +187,7 @@ export const projects: Project[] = [
     ],
     highlights: [
       'Full Fiduccia–Mattheyses implementation — gain buckets, cell locking, best-prefix rollback — driving recursive bisection, then a VPR-style adaptive annealer refines on the site grid',
-      'PathFinder-style negotiated congestion: on c880 squeezed to capacity 8, overflow negotiates down 20→11→8→4→1→0 over six rip-up rounds',
+      "PathFinder-style negotiated congestion: on c880's raw bisection placement squeezed to capacity 8, overflow negotiates down 20→11→8→4→1→0 over six rip-up rounds",
       'Deterministic everywhere: every stochastic stage takes a seed, and a golden regression runs the full flow on all 11 benches against checked-in numbers',
     ],
     category: 'hardware',
