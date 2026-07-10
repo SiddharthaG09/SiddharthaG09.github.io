@@ -1,0 +1,13 @@
+{
+  // static-assets worker serving the built site at siddguntupalli.com
+  "name": "siddguntupalli",
+  "compatibility_date": "2026-07-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "siddguntupalli.com", "custom_domain": true },
+    { "pattern": "www.siddguntupalli.com", "custom_domain": true }
+  ]
+}
