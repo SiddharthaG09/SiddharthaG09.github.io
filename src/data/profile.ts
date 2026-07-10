@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Siddhartha Guntupalli',
-  shortName: 'Sid',
+  shortName: 'Sidd',
   role: 'Electrical & Computer Engineering @ UT Austin',
   currentPosition: 'Post-Silicon Validation & Analog @ EnCharge AI',
   location: 'Austin, TX',

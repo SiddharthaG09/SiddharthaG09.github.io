@@ -11,7 +11,7 @@ export function About() {
             <Reveal>
               <p className="eyebrow">About</p>
               <h2 className="mt-4 text-[32px] leading-[1.1] tracking-[-0.02em] lg:text-[42px]">
-                Hi, I'm Sid.
+                Hi, I'm Sidd.
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
