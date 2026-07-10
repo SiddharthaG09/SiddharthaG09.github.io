@@ -65,7 +65,6 @@ export function Life() {
               ]}
             />
             <PhotoCard photo={lifePhotos[1]} />
-            <PhotoCard photo={lifePhotos[2]} />
             <ConfigTile
               title="hoops"
               lines={[
@@ -75,9 +74,9 @@ export function Life() {
                 ['weekend_plan', 'hoops, then eats', 'always down'],
               ]}
             />
-            <PhotoCard photo={lifePhotos[3]} />
-            <PhotoCard photo={lifePhotos[4]} />
-            <PhotoCard photo={lifePhotos[5]} />
+            {lifePhotos.slice(2).map((photo) => (
+              <PhotoCard key={photo.src} photo={photo} />
+            ))}
           </div>
         </Reveal>
       </div>
