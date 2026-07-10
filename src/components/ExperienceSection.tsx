@@ -49,7 +49,7 @@ export function ExperienceSection() {
                           {role.bullets.map((b) => (
                             <li key={b} className="flex gap-3 text-[14px] leading-[1.6] text-ink/60">
                               <span className="mt-px shrink-0 text-ink/25" aria-hidden>
-                                —
+                                ›
                               </span>
                               {b}
                             </li>

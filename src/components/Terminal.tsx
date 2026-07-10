@@ -5,10 +5,10 @@ import { EASE } from '../lib/motion'
 type TabId = 'bench' | 'lockstep' | 'uart' | 'cuda'
 
 const tabs: { id: TabId; label: string }[] = [
-  { id: 'bench', label: 'orderbook — bench' },
-  { id: 'lockstep', label: 'rv32i — lockstep' },
-  { id: 'uart', label: 'rtos — qemu' },
-  { id: 'cuda', label: 'smolcuda — bench' },
+  { id: 'bench', label: 'orderbook · bench' },
+  { id: 'lockstep', label: 'rv32i · lockstep' },
+  { id: 'uart', label: 'rtos · qemu' },
+  { id: 'cuda', label: 'smolcuda · bench' },
 ]
 
 /* Verbatim ladder-engine rows from orderbook-engine/BENCHMARKS.md. */
@@ -30,7 +30,7 @@ function BenchPane() {
       </p>
       <p className="mt-3">
         AddCancel/100k: <span className="text-copper">37.8M ops/s</span>
-        <span className="text-ink/55"> · std::map reference 12.8M — </span>
+        <span className="text-ink/55"> · std::map reference 12.8M · </span>
         <span className="text-mint">3.0× faster</span>
       </p>
       <p className="text-ink/55">2.1M samples · monotonic clock tick: 41 ns (Apple Silicon)</p>
@@ -55,7 +55,7 @@ function LockstepPane() {
       </p>
       <p>
         [rv32ui] <span className="text-mint">37/37 PASS</span>
-        <span className="text-ink/55"> — add ✓ sub ✓ sll ✓ slt ✓ … jalr ✓</span>
+        <span className="text-ink/55"> · add ✓ sub ✓ sll ✓ slt ✓ … jalr ✓</span>
       </p>
       <p className="mt-3 text-ink/55">CPI fib 1.37 · memcpy 1.49 · sieve 1.47 (single-cycle: 1.00)</p>
     </>
@@ -79,7 +79,7 @@ function UartPane() {
       </p>
       <p>
         INV:<span className="text-mint">bounded</span>
-        <span className="text-ink/55"> — with PI=off the same test prints MED_DURING_WAIT=7, unbounded</span>
+        <span className="text-ink/55"> · with PI=off the same test prints MED_DURING_WAIT=7, unbounded</span>
       </p>
     </>
   )
@@ -100,7 +100,7 @@ function CudaPane() {
       </p>
       <p>
         fused attention vs naive, emulated (seq=128): <span className="text-copper">4,058 ms</span>
-        <span className="text-ink/55"> vs 14,293 ms — </span>
+        <span className="text-ink/55"> vs 14,293 ms · </span>
         <span className="text-mint">3.5× faster</span>
       </p>
       <p className="mt-3">

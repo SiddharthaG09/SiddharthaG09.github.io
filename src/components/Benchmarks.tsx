@@ -21,22 +21,22 @@ interface Chart {
 const charts: Chart[] = [
   {
     title: 'Order book throughput',
-    unit: 'M ops/s — AddCancel, 100k-order warm book',
+    unit: 'M ops/s · AddCancel, 100k-order warm book',
     bars: [
       { name: 'price ladder', display: '37.8', fraction: 1, winner: true },
       { name: 'std::map ref', display: '12.8', fraction: 12.8 / 37.8 },
     ],
-    caption: 'Google Benchmark, 2.1M samples, Apple Silicon — orderbook-engine/BENCHMARKS.md',
+    caption: 'Google Benchmark, 2.1M samples, Apple Silicon · orderbook-engine/BENCHMARKS.md',
     winnerNote: '3.0× faster',
   },
   {
     title: 'History scrub-back latency',
-    unit: 'ms — activation LRU hit vs full recompute',
+    unit: 'ms · activation LRU hit vs full recompute',
     bars: [
       { name: 'recompute', display: '467.8', fraction: 1 },
       { name: 'LRU hit', display: '1.3', fraction: 1.3 / 467.8, winner: true },
     ],
-    caption: 'Measured through the real WebSocket + ASGI stack — logitscope/docs/PERF.md',
+    caption: 'Measured through the real WebSocket + ASGI stack · logitscope/docs/PERF.md',
     winnerNote: '354× faster',
   },
   {
@@ -46,7 +46,7 @@ const charts: Chart[] = [
       { name: 'PI off', display: '7', fraction: 1 },
       { name: 'PI on', display: '0', fraction: 0, winner: true },
     ],
-    caption: 'Captured UART markers, QEMU mps2-an385 — cortex-m-rtos',
+    caption: 'Captured UART markers, QEMU mps2-an385 · cortex-m-rtos',
     winnerNote: 'bounded',
   },
 ]
@@ -125,7 +125,7 @@ export function Benchmarks() {
             Benchmarked against real baselines.
           </h2>
           <p className="mt-5 max-w-xl text-[15px] leading-[1.6] text-ink/55">
-            Every chart below reproduces from a committed script in its repo — same seeds, same
+            Every chart below reproduces from a committed script in its repo: same seeds, same
             workloads, same honest caveats.
           </p>
         </Reveal>

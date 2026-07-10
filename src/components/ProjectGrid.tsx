@@ -39,7 +39,7 @@ function Card({ project }: { project: Project }) {
         <div className="space-y-1">
           {project.metrics.slice(0, 2).map((m) => (
             <p key={m.label} className="truncate font-mono text-[12px] text-ink/55">
-              <span className="text-copper">{m.value}</span> — {m.label.toLowerCase()}
+              <span className="text-copper">{m.value}</span> · {m.label.toLowerCase()}
             </p>
           ))}
         </div>

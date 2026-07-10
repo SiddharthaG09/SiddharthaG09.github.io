@@ -17,8 +17,8 @@ export function Contact() {
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-[16px] leading-[1.6] text-ink/55">
             I'm open to internships and hard problems in systems software, silicon validation, and
-            performance engineering. I would love to connect — please feel free to reach out at my
-            school email; the worst case is a fast reply.
+            performance engineering. I would love to connect, so please feel free to reach out at
+            my school email. The worst case is a fast reply.
           </p>
         </Reveal>
         <Reveal delay={0.12}>

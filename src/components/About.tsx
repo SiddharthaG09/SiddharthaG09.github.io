@@ -11,7 +11,7 @@ export function About() {
             <Reveal>
               <p className="eyebrow">About</p>
               <h2 className="mt-4 text-[32px] leading-[1.1] tracking-[-0.02em] lg:text-[42px]">
-                Hi — I'm Sid.
+                Hi, I'm Sid.
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
@@ -19,7 +19,7 @@ export function About() {
                 <p>
                   I'm an electrical and computer engineering student at UT Austin who got pulled
                   into the space between hardware and software and never left. At EnCharge AI I
-                  work on post-silicon validation for an analog in-memory-compute chip — the kind
+                  work on post-silicon validation for an analog in-memory-compute chip, the kind
                   of work where a wrong register write costs you an afternoon at the lab bench, so
                   you learn to verify everything twice.
                 </p>
@@ -31,7 +31,7 @@ export function About() {
                 </p>
                 <p>
                   Before UT: three state-championship software builds with the Technology Student
-                  Association — one placed 9th nationally — and a state-winning RC car that taught
+                  Association (one placed 9th nationally) and a state-winning RC car that taught
                   me performance tuning is mostly measurement too.
                 </p>
               </div>

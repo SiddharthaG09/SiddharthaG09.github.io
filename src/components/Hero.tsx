@@ -22,7 +22,7 @@ export function Hero() {
         <Reveal>
           <p className="eyebrow flex items-center gap-2.5">
             <span className="pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-mint" aria-hidden />
-            Post-Silicon Validation &amp; Analog — EnCharge AI
+            Post-Silicon Validation &amp; Analog @ EnCharge AI
           </p>
         </Reveal>
 
@@ -49,7 +49,7 @@ export function Hero() {
         <Reveal delay={0.2}>
           <p className="mt-8 max-w-2xl text-[17px] leading-[1.6] text-ink/60">
             ECE at UT Austin. By day I help bring up first silicon on an analog in-memory-compute
-            chip; on my own time I build what's underneath everything else — an order book measured
+            chip; on my own time I build what's underneath everything else: an order book measured
             in nanoseconds, a pipelined CPU verified in lockstep against its own golden model,
             CUDA-style LLM kernels on an emulator I built to run them. Every number on this page
             comes from a committed benchmark or test.

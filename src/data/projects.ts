@@ -20,9 +20,9 @@ export const projects: Project[] = [
       { label: 'Differential replay ops, zero divergence', value: '~115k' },
     ],
     highlights: [
-      'Best-price discovery is a single countr_zero scan over a 64-levels-per-word occupancy bitmap — no tree walk',
+      'Best-price discovery is a single countr_zero scan over a 64-levels-per-word occupancy bitmap. No tree walk',
       'Slab pool with intrusive FIFO queues and 32-bit indices: each order costs exactly 40 bytes and cancel-by-id is O(1)',
-      "Latency harness first measures the clock's own 41 ns tick (Apple Silicon 24 MHz timebase) — '<42 ns' means sub-tick, not fabricated precision",
+      "Latency harness first measures the clock's own 41 ns tick (Apple Silicon 24 MHz timebase), so '<42 ns' means sub-tick, not fabricated precision",
       'pybind11 backtest harness keeps a negative result: mean reversion loses ~3 ticks/lot to taker costs, and the writeup attributes exactly why',
     ],
     category: 'systems',
@@ -44,7 +44,7 @@ export const projects: Project[] = [
       { label: 'Critical path, pipeline vs single-cycle', value: '80 vs 88 levels' },
     ],
     highlights: [
-      'Per-instruction lockstep co-simulation: PC, instruction word, register writeback, and load/store address compared after every retirement — first mismatch prints a full architectural diff',
+      'Per-instruction lockstep co-simulation: PC, instruction word, register writeback, and load/store address compared after every retirement; the first mismatch prints a full architectural diff',
       'Full hazard handling: EX/MEM + MEM/WB forwarding with closer-stage priority, load-use bubbles, EX-resolved branches, write-first regfile',
       'Constrained-random instruction streams with reproducible seeds caught a real store-ordering bug during bring-up',
       'yosys synthesis quantifies the tradeoff: ~13% more cells buys an 88→80-level (~9% shorter) critical path',
@@ -57,9 +57,9 @@ export const projects: Project[] = [
     slug: 'axi-dma-dv',
     name: 'axi-dma-dv',
     status: 'complete',
-    tagline: 'DV bench that found 7 real RTL bugs — and proves its CDC with formal',
+    tagline: 'DV bench that found 7 real RTL bugs, then proved its CDC with formal',
     description:
-      'A UVM-architecture verification environment (pyuvm + cocotb) for a dual-clock, two-channel DMA engine, plus SymbiYosys formal proofs and a 51-mutant mutation campaign that scores the bench itself. The bench found 7 real RTL bugs — including a CSR decode aliasing hole that simulation missed but a spec-side formal property counterexampled in under a second.',
+      'A UVM-architecture verification environment (pyuvm + cocotb) for a dual-clock, two-channel DMA engine, plus SymbiYosys formal proofs and a 51-mutant mutation campaign that scores the bench itself. The bench found 7 real RTL bugs, including a CSR decode aliasing hole that simulation missed but a spec-side formal property counterexampled in under a second.',
     stack: ['SystemVerilog', 'pyuvm', 'cocotb', 'SymbiYosys', 'Icarus Verilog', 'Python'],
     metrics: [
       { label: 'Regression runs green', value: '480/480' },
@@ -69,7 +69,7 @@ export const projects: Project[] = [
     ],
     highlights: [
       'Async-FIFO CDC prim proved by k-induction (depth 12) under free-running clocks via clk2fflogic, including 2-symbol data integrity with a solver-chosen anyconst slot index',
-      'Mutation campaign of 51 hand-picked RTL mutants scores the bench itself — every survivor triaged: 5 proven equivalent, 3 killable only by formal, 3 invisible without metastability modeling, 2 fairness holes named as future work',
+      'Mutation campaign of 51 hand-picked RTL mutants scores the bench itself, every survivor triaged: 5 proven equivalent, 3 killable only by formal, 3 invisible without metastability modeling, 2 fairness holes named as future work',
       'Formal CSR decode property written from the register map (not the RTL) found the bug simulation missed: unaligned addresses aliasing onto channel registers',
       'Full pyuvm bench: reactive memory slave with backpressure profiles and error injection, scoreboard shadowing the CSR bus against a pytest-verified Python reference model',
     ],
@@ -83,7 +83,7 @@ export const projects: Project[] = [
     status: 'complete',
     tagline: 'CUDA-style LLM inference kernels on a hand-built CPU emulator',
     description:
-      'A transformer inference engine for SmolLM2-135M written in the CUDA programming model — grids, blocks, shared memory, __syncthreads__ — running on cpuda, a CPU emulator of that execution model built first because no GPU was available. Kernels cover tiled GEMM, online softmax, fused flash-style attention, RoPE, GQA, and ring/paged KV caches.',
+      'A transformer inference engine for SmolLM2-135M written in the CUDA programming model (grids, blocks, shared memory, __syncthreads__) running on cpuda, a CPU emulator of that execution model built first because no GPU was available. Kernels cover tiled GEMM, online softmax, fused flash-style attention, RoPE, GQA, and ring/paged KV caches.',
     stack: ['C++20', 'CUDA programming model', 'CMake', 'GoogleTest', 'Python'],
     metrics: [
       { label: 'Prefill, threaded C++ path, 8 threads', value: '453 tok/s' },
@@ -92,10 +92,10 @@ export const projects: Project[] = [
       { label: 'GoogleTest cases via ctest', value: '175' },
     ],
     highlights: [
-      'cpuda emulator with two engines: serial for sync-free kernels, and a barrier engine running one OS thread per logical CUDA thread with a std::barrier at every __syncthreads() — validated by a kernel that provably fails under any cheated barrier',
-      'Fused flash-style attention walks K/V in tiles with online softmax and never materializes the score matrix — matches the naive oracle bit-for-bit',
+      'cpuda emulator with two engines: serial for sync-free kernels, and a barrier engine running one OS thread per logical CUDA thread with a std::barrier at every __syncthreads(), validated by a kernel that provably fails under any cheated barrier',
+      'Fused flash-style attention walks K/V in tiles with online softmax and never materializes the score matrix, and matches the naive oracle bit-for-bit',
       'Three-link correctness chain: kernels vs scalar references, kernel-built forward vs an independent C++ path, and that path vs committed PyTorch golden logits with token-for-token greedy decode parity',
-      'From-scratch byte-level BPE tokenizer, safetensors loader, and vLLM-style paged KV cache with freelist allocator — the only external dependency is GoogleTest',
+      'From-scratch byte-level BPE tokenizer, safetensors loader, and vLLM-style paged KV cache with freelist allocator. The only external dependency is GoogleTest',
     ],
     category: 'systems',
     githubUrl: 'https://github.com/SiddharthaG09/smolcuda',
@@ -116,10 +116,10 @@ export const projects: Project[] = [
       { label: 'Tests across pytest, vitest, Playwright', value: '206' },
     ],
     highlights: [
-      "Hand-rolled generation loop that owns the KV cache — model.generate() bypassed so capture hooks, forced tokens for forking, and per-token streaming all work",
+      "Hand-rolled generation loop that owns the KV cache: model.generate() bypassed so capture hooks, forced tokens for forking, and per-token streaming all work",
       "Logit-lens waterfall: forward hooks on every decoder layer decode each layer's intermediate guess via the model's final norm + unembedding",
-      'Custom wire protocol — JSON control frames plus binary f16+gzip tensor frames with byte-deterministic encoding, cutting a token from 6,137 B to 1,182 B',
-      'Record/replay mode logs every WebSocket byte to JSONL and replays with no torch import — the Playwright e2e drives the full UI against a committed recording, zero downloads',
+      'Custom wire protocol: JSON control frames plus binary f16+gzip tensor frames with byte-deterministic encoding, cutting a token from 6,137 B to 1,182 B',
+      'Record/replay mode logs every WebSocket byte to JSONL and replays with no torch import, so the Playwright e2e drives the full UI against a committed recording, zero downloads',
     ],
     category: 'fullstack',
     githubUrl: 'https://github.com/SiddharthaG09/logitscope',
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     status: 'complete',
     tagline: 'Preemptive RTOS: 13-instruction context switch, O(1) scheduler, PI mutexes',
     description:
-      'A preemptive RTOS kernel for ARM Cortex-M3 written from scratch in C and ARMv7-M assembly, running on QEMU with no hardware required. Hand-written PendSV/SVC context switch, an O(1) CLZ-bitmap scheduler with 32 priority levels, and priority-inheritance mutexes with transitive donation — demonstrated live with PI on vs off on real UART output.',
+      'A preemptive RTOS kernel for ARM Cortex-M3 written from scratch in C and ARMv7-M assembly, running on QEMU with no hardware required. Hand-written PendSV/SVC context switch, an O(1) CLZ-bitmap scheduler with 32 priority levels, and priority-inheritance mutexes with transitive donation, demonstrated live with PI on vs off on real UART output.',
     stack: ['C', 'ARMv7-M ASM', 'Cortex-M3', 'QEMU', 'arm-none-eabi-gcc'],
     metrics: [
       { label: 'Steady-state context switch (PendSV)', value: '13 instructions' },
@@ -154,7 +154,7 @@ export const projects: Project[] = [
     status: 'complete',
     tagline: 'Crash-safe LSM-tree storage engine, proven by byte-level fault injection',
     description:
-      'An embedded LSM-tree key-value store in Rust with zero runtime dependencies — CRC-32 and Bloom filter implemented from scratch. Every I/O call goes through a pluggable storage trait, enabling a fault-injection backend that truncates the WAL at every byte boundary near record edges and simulates power loss mid-rename.',
+      'An embedded LSM-tree key-value store in Rust with zero runtime dependencies: CRC-32 and Bloom filter implemented from scratch. Every I/O call goes through a pluggable storage trait, enabling a fault-injection backend that truncates the WAL at every byte boundary near record edges and simulates power loss mid-rename.',
     stack: ['Rust', 'proptest', 'criterion'],
     metrics: [
       { label: 'Measured write amplification', value: '2.38×' },
@@ -163,9 +163,9 @@ export const projects: Project[] = [
       { label: 'Runtime dependencies', value: '0' },
     ],
     highlights: [
-      'Systematic crash testing: WAL truncated at every byte boundary near record edges — no panics, synced writes survive, prefix consistency holds',
+      'Systematic crash testing: WAL truncated at every byte boundary near record edges: no panics, synced writes survive, prefix consistency holds',
       'Atomic MANIFEST swap via write-then-rename, with recovery that handles interrupted renames by comparing sequence numbers',
-      'Property-based model testing against a BTreeMap reference found two real bugs during development — including a BTreeMap::range panic on inverted scan bounds',
+      'Property-based model testing against a BTreeMap reference found two real bugs during development, including a BTreeMap::range panic on inverted scan bounds',
     ],
     category: 'systems',
     githubUrl: 'https://github.com/SiddharthaG09/lsm-kv',
@@ -186,7 +186,7 @@ export const projects: Project[] = [
       { label: 'Tests passing', value: '117' },
     ],
     highlights: [
-      'Full Fiduccia–Mattheyses implementation — gain buckets, cell locking, best-prefix rollback — driving recursive bisection, then a VPR-style adaptive annealer refines on the site grid',
+      'Full Fiduccia–Mattheyses implementation (gain buckets, cell locking, best-prefix rollback) driving recursive bisection, then a VPR-style adaptive annealer refines on the site grid',
       "PathFinder-style negotiated congestion: on c880's raw bisection placement squeezed to capacity 8, overflow negotiates down 20→11→8→4→1→0 over six rip-up rounds",
       'Deterministic everywhere: every stochastic stage takes a seed, and a golden regression runs the full flow on all 11 benches against checked-in numbers',
     ],
@@ -222,7 +222,7 @@ export const projects: Project[] = [
     status: 'complete',
     tagline: 'FSRS-4.5 spaced-repetition scheduler driving a practice tracker',
     description:
-      'A full-stack practice tracker whose core is a from-scratch implementation of the FSRS-4.5 spaced-repetition algorithm — recall stability, post-lapse stability, and difficulty mean-reversion with the 19 published weights — as a pure typed Python module. FastAPI + JWT backend, strict-TypeScript React frontend with a hand-built SVG forecast chart and heatmap. Zero chart or UI libraries.',
+      'A full-stack practice tracker whose core is a from-scratch implementation of the FSRS-4.5 spaced-repetition algorithm (recall stability, post-lapse stability, and difficulty mean-reversion with the 19 published weights) as a pure typed Python module. FastAPI + JWT backend, strict-TypeScript React frontend with a hand-built SVG forecast chart and heatmap. Zero chart or UI libraries.',
     stack: ['Python', 'FastAPI', 'React 18', 'TypeScript', 'SQLite', 'Playwright'],
     metrics: [
       { label: 'Automated tests across three layers', value: '96' },
@@ -232,7 +232,7 @@ export const projects: Project[] = [
     highlights: [
       'FSRS-4.5 written from the published update equations as a dependency-free module with 36 unit and property tests',
       'Review flow surfaces the FSRS-predicted next interval on each rating button before you answer',
-      'SVG due-load forecast chart and 26-week heatmap built in raw CSS grid — no chart libraries',
+      'SVG due-load forecast chart and 26-week heatmap built in raw CSS grid, no chart libraries',
     ],
     category: 'fullstack',
     githubUrl: 'https://github.com/SiddharthaG09/neetcode-tracker',

@@ -89,7 +89,7 @@ export function MarqueeBand() {
               </h2>
               <p className="mt-5 max-w-sm text-[15px] leading-[1.6] text-ink/55">
                 No frameworks doing the interesting part. These are the mechanisms inside the ten
-                systems on this page — each one written from the paper, the spec, or the ISA manual.
+                systems on this page, each one written from the paper, the spec, or the ISA manual.
               </p>
               <button
                 type="button"

@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="border-t border-line bg-bg py-10">
       <div className="container-max flex flex-col items-center justify-between gap-4 sm:flex-row">
         <p className="font-mono text-[12px] text-ink/60">
-          © 2026 {profile.name} — designed &amp; built from scratch
+          © 2026 {profile.name} · designed &amp; built from scratch
         </p>
         <div className="flex items-center gap-6 font-mono text-[12px]">
           <a

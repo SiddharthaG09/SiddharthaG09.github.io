@@ -38,7 +38,7 @@ function FeaturedPanel({ project, index }: { project: Project; index: number }) 
       <div className={flip ? 'lg:order-2' : ''}>
         <Reveal>
           <p className="eyebrow">
-            {String(index + 1).padStart(2, '0')} — {categoryLabel[project.category]}
+            {String(index + 1).padStart(2, '0')} · {categoryLabel[project.category]}
           </p>
           <h3 className="mt-4 font-mono text-[24px] tracking-tight lg:text-[28px]">{project.name}</h3>
           <p className="mt-3 text-[18px] leading-snug text-ink/90 lg:text-[20px]">{project.tagline}</p>
@@ -49,7 +49,7 @@ function FeaturedPanel({ project, index }: { project: Project; index: number }) 
             {project.highlights.slice(0, 3).map((h) => (
               <li key={h} className="flex gap-3 text-[14px] leading-[1.6] text-ink/65">
                 <span className="mt-px shrink-0 text-ink/25" aria-hidden>
-                  —
+                  ›
                 </span>
                 {h}
               </li>
