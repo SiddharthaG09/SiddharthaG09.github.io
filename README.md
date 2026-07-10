@@ -4,7 +4,7 @@ My personal portfolio — a single dark page that treats my projects the way a g
 
 ## Why it looks the way it does
 
-I wanted the site to feel like [triage-sec.com](https://www.triage-sec.com/): near-black, one restrained copper accent, big quiet typography, and scroll motion that feels expensive without ever hijacking the page. I did a full teardown of that site's shipped CSS/JS before building — the palette (`#0a0a0a` / `#0d0d0d` bands, warm off-white `#f5f4f0`, copper `#dfa684` reserved for data), the expo-out `[.16,1,.3,1]` easing signature, the film-grain overlay, the conic rotating border, the ghost-button wipe — and rebuilt those mechanics from scratch here.
+I wanted the site to feel like modern but flowy: near-black, one restrained copper accent, big quiet typography, and scroll motion that feels expensive without ever hijacking the page. I did a full teardown of that site's shipped CSS/JS before building — the palette (`#0a0a0a` / `#0d0d0d` bands, warm off-white `#f5f4f0`, copper `#dfa684` reserved for data), the expo-out `[.16,1,.3,1]` easing signature, the film-grain overlay, the conic rotating border, the ghost-button wipe — and rebuilt those mechanics from scratch here.
 
 The content rule is stricter than the aesthetic one: **every number on the page comes from a committed benchmark, test run, or captured output in the project repos.** The hero terminal shows real `BENCHMARKS.md` tables and real captured UART markers; the benchmark bars are real measured comparisons (37.8M vs 12.8M ops/s; 1.3 ms vs 467.8 ms scrub-back; priority inversion 0 vs 7 preemptions). If a repo didn't measure it, the site doesn't claim it.
 
