@@ -1,6 +1,7 @@
 import { Reveal } from '../lib/motion'
 import { lifePhotos } from '../data/life'
 import type { LifePhoto } from '../data/life'
+import { profile } from '../data/profile'
 
 function PhotoCard({ photo }: { photo: LifePhoto }) {
   return (
@@ -18,6 +19,39 @@ function PhotoCard({ photo }: { photo: LifePhoto }) {
         <p className="mt-1.5 text-[13px] leading-[1.55] text-ink/70">{photo.caption}</p>
       </figcaption>
     </figure>
+  )
+}
+
+/** Official Spotify iframe embed: preview for logged-out visitors, no API key needed. */
+function SpotifyCard() {
+  return (
+    <div className="mb-3 break-inside-avoid overflow-hidden rounded-xl border border-line bg-bg transition-colors duration-300 hover:border-ink/15">
+      <iframe
+        title="Houstatlantavegas by Drake on Spotify"
+        src="https://open.spotify.com/embed/track/3XLSlQLJf3Ut0zvMUxnF1h?theme=0"
+        width="100%"
+        height="152"
+        frameBorder="0"
+        loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        className="block"
+      />
+      <div className="p-4">
+        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink/50">On repeat</p>
+        <p className="mt-1.5 text-[13px] leading-[1.55] text-ink/70">
+          Hear it for yourself. The rest of the rotation lives on{' '}
+          <a
+            href={profile.spotify}
+            target="_blank"
+            rel="noreferrer"
+            className="text-ink underline decoration-ink/30 underline-offset-2 transition-colors hover:text-copper"
+          >
+            my Spotify ↗
+          </a>
+          .
+        </p>
+      </div>
+    </div>
   )
 }
 
@@ -47,8 +81,8 @@ export function Life() {
             Not everything is measured in nanoseconds.
           </h2>
           <p className="mt-5 max-w-xl text-[15px] leading-[1.6] text-ink/55">
-            Proof I go outside: Drake on every silkscreen, a well-loved X5, crew hikes, and a lot
-            of basketball. If the plan is hoops and then eats, I'm already there.
+            Proof I go outside: Drake on every silkscreen, a well-loved X5, hikes with the boys,
+            and a lot of basketball. If the plan is hoops and then eats, I'm already there.
           </p>
         </Reveal>
 
@@ -60,10 +94,11 @@ export function Life() {
               lines={[
                 ['favorite_artist', 'Drake'],
                 ['goat_album', 'Take Care', 'the greatest of all time'],
-                ['on_repeat', 'Houstalantavegas'],
+                ['on_repeat', 'Houstatlantavegas'],
                 ['pcb_rule', 'one album per board'],
               ]}
             />
+            <SpotifyCard />
             <PhotoCard photo={lifePhotos[1]} />
             <ConfigTile
               title="hoops"

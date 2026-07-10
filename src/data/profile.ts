@@ -7,6 +7,7 @@ export const profile = {
   email: 'siddhartha.guntupalli@utexas.edu',
   github: 'https://github.com/SiddharthaG09',
   linkedin: 'https://www.linkedin.com/in/siddharthaguntupalli/',
+  spotify: 'https://open.spotify.com/user/rivalxgamer',
   education: {
     school: 'The University of Texas at Austin',
     college: 'Cockrell School of Engineering',

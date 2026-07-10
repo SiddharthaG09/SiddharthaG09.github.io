@@ -30,7 +30,7 @@ export const lifePhotos: LifePhoto[] = [
     src: '/images/life/zion-narrows.jpg',
     alt: 'Two friends sitting on a rock in the river at The Narrows in Zion National Park',
     label: 'The Narrows, Zion',
-    caption: 'Crew hikes are a standing tradition. This one went waist-deep up the Virgin River.',
+    caption: 'Hikes with the boys are a standing tradition. This one went waist-deep up the Virgin River.',
   },
   {
     src: '/images/life/night-drive.jpg',
@@ -72,7 +72,7 @@ export const lifePhotos: LifePhoto[] = [
   {
     src: '/images/life/grad.jpg',
     alt: 'Two friends smiling at a high-school graduation ceremony at night',
-    label: 'The crew',
+    label: 'The boys',
     caption: 'Day-one friends since high school.',
   },
 ]
