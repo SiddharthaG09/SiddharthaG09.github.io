@@ -8,6 +8,7 @@ import { Benchmarks } from './components/Benchmarks'
 import { ProjectGrid } from './components/ProjectGrid'
 import { ExperienceSection } from './components/ExperienceSection'
 import { About } from './components/About'
+import { Life } from './components/Life'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 
@@ -32,6 +33,7 @@ function App() {
         <ProjectGrid />
         <ExperienceSection />
         <About />
+        <Life />
         <Contact />
       </main>
       <Footer />

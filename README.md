@@ -21,6 +21,10 @@ One detail I'm fond of: the teardown revealed the reference site's sans font tok
 
 Tradeoffs I accepted: the marquee columns duplicate their DOM for a seamless loop (aria-hidden on the copies); the benchmark charts hard-code their two-bar comparisons rather than reading repo files at build time — honest but manual to update.
 
+## The human section
+
+`#life` ("Off the clock") is a masonry of real photos — the Drake-silkscreened buck-converter PCB, the X5, crew hikes — plus two config-file-styled tiles for music and hoops. Photos live in `public/images/life/` and are described in `src/data/life.ts`. The UT Tower photo is from Wikimedia Commons ("University of Texas Main Building Tower 2", CC0 / public domain); everything else is mine.
+
 ## Run it
 
 ```sh

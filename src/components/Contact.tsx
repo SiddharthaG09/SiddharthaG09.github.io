@@ -3,7 +3,7 @@ import { profile } from '../data/profile'
 
 export function Contact() {
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden bg-bg2 py-36">
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden bg-bg py-36">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[160px]"
@@ -17,7 +17,8 @@ export function Contact() {
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-[16px] leading-[1.6] text-ink/55">
             I'm open to internships and hard problems in systems software, silicon validation, and
-            performance engineering. My inbox is open — the worst case is a fast reply.
+            performance engineering. I would love to connect — please feel free to reach out at my
+            school email; the worst case is a fast reply.
           </p>
         </Reveal>
         <Reveal delay={0.12}>
