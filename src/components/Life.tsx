@@ -95,7 +95,7 @@ export function Life() {
                 ['favorite_artist', 'Drake'],
                 ['goat_album', 'Take Care', 'the greatest of all time'],
                 ['on_repeat', 'Houstatlantavegas'],
-                ['favorite_line', 'the ones-up line', 'you know the one'],
+                ['favorite_line', 'Throw your ones up in the air', 'where ever I go'],
                 ['pcb_rule', 'one album per board'],
               ]}
             />
