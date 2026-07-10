@@ -34,8 +34,10 @@ npm run build      # typecheck + production build to dist/
 npm run preview    # serve the production build
 ```
 
+Live at [siddharthag09.github.io](https://siddharthag09.github.io/), deployed by GitHub Actions on every push to main.
+
 ## What's next
 
-- Deploy (Vercel or GitHub Pages) and add a real `og:image`.
-- Per-project case-study pages — all ten repos now have READMEs worth linking deep into.
+- A real `og:image` for link previews.
+- Per-project case-study pages, all ten repos have READMEs worth linking deep into.
 - A build-time script that pulls metric values straight from each repo's `BENCHMARKS.md`, so the site can't drift from the sources.
