@@ -1,17 +1,18 @@
 import type { Project } from './types'
 
 /**
- * All content mined from the actual repos — every metric is a real measured
- * number found in the project's README/BENCHMARKS/test output, never invented.
+ * Every number in here is a real measured result from the project's repo
+ * (README / BENCHMARKS / test output), re-verified against the source. If a
+ * repo didn't measure it, the site doesn't say it.
  */
 export const projects: Project[] = [
   {
     slug: 'orderbook-engine',
     name: 'orderbook-engine',
     status: 'complete',
-    tagline: 'Nanosecond-scale C++20 matching engine, tested against a reference oracle',
+    tagline: 'A C++20 order book that matches orders in nanoseconds',
     description:
-      'A limit order book and price-time-priority matching engine built on a band-limited contiguous price ladder with occupancy bitmaps and a slab-pooled order store using 32-bit indices. Correctness is enforced differentially: ~115k seeded random operations replay through both the engine and a naive std::map reference, requiring identical trades, BBO, and depth after every op.',
+      'A limit order book and matching engine in C++20. Instead of the usual tree it runs on a flat price ladder with occupancy bitmaps, so finding the best price is a single bit-scan. To prove it works I replay ~115k random operations through my engine and a dead-simple std::map version side by side, and they have to agree on every trade, every BBO, and every level of depth after every single op.',
     stack: ['C++20', 'pybind11', 'Python', 'Google Benchmark', 'GoogleTest', 'CMake'],
     metrics: [
       { label: 'AddCancel throughput, 100k-order book', value: '37.8M ops/s' },
@@ -20,10 +21,10 @@ export const projects: Project[] = [
       { label: 'Differential replay ops, zero divergence', value: '~115k' },
     ],
     highlights: [
-      'Best-price discovery is a single countr_zero scan over a 64-levels-per-word occupancy bitmap. No tree walk',
-      'Slab pool with intrusive FIFO queues and 32-bit indices: each order costs exactly 40 bytes and cancel-by-id is O(1)',
-      "Latency harness first measures the clock's own 41 ns tick (Apple Silicon 24 MHz timebase), so '<42 ns' means sub-tick, not fabricated precision",
-      'pybind11 backtest harness keeps a negative result: mean reversion loses ~3 ticks/lot to taker costs, and the writeup attributes exactly why',
+      'Best-price discovery is one countr_zero over an occupancy bitmap. No tree walk.',
+      'Every order lives in a slab pool at exactly 40 bytes, and cancel-by-id is O(1)',
+      "The latency harness measures the clock's own 41 ns tick first, so '<42 ns' means faster than the clock can see, not made-up precision",
+      'The backtest keeps a losing strategy in the results on purpose, with the writeup explaining exactly where the money goes',
     ],
     category: 'systems',
     githubUrl: 'https://github.com/SiddharthaG09/orderbook-engine',
@@ -33,9 +34,9 @@ export const projects: Project[] = [
     slug: 'rv32i-core',
     name: 'rv32i-core',
     status: 'complete',
-    tagline: '5-stage pipelined RISC-V CPU, lockstep-verified against a golden ISS',
+    tagline: 'A RISC-V CPU in SystemVerilog, verified against its own golden model',
     description:
-      'A from-scratch RV32I CPU in synthesizable SystemVerilog: first a single-cycle core, then a classic 5-stage pipeline with full forwarding, load-use stalls, and 2-cycle branch flush. Every retired instruction on both cores is checked in lockstep against an independently written C++ golden-model ISS via a Verilator testbench.',
+      'A RISC-V CPU I wrote twice in SystemVerilog: first a simple single-cycle core, then a proper 5-stage pipeline with forwarding, load-use stalls, and branch flushes. Every instruction that retires is checked in lockstep against a C++ golden-model ISS I wrote separately, so the first wrong register write or PC prints a full diff of the machine state.',
     stack: ['SystemVerilog', 'Verilator', 'C++17', 'RISC-V GCC', 'yosys', 'sv2v'],
     metrics: [
       { label: 'Random instructions, zero mismatches', value: '100k+' },
@@ -44,10 +45,10 @@ export const projects: Project[] = [
       { label: 'Critical path, pipeline vs single-cycle', value: '80 vs 88 levels' },
     ],
     highlights: [
-      'Per-instruction lockstep co-simulation: PC, instruction word, register writeback, and load/store address compared after every retirement; the first mismatch prints a full architectural diff',
-      'Full hazard handling: EX/MEM + MEM/WB forwarding with closer-stage priority, load-use bubbles, EX-resolved branches, write-first regfile',
+      'Lockstep co-simulation checks PC, instruction, register writeback, and memory address after every retired instruction, on both cores',
+      'Full hazard handling: EX/MEM and MEM/WB forwarding, load-use bubbles, branches resolved in EX with a 2-cycle flush',
       'Constrained-random instruction streams with reproducible seeds caught a real store-ordering bug during bring-up',
-      'yosys synthesis quantifies the tradeoff: ~13% more cells buys an 88→80-level (~9% shorter) critical path',
+      'yosys synthesis puts numbers on the tradeoff: ~13% more cells for an 88 to 80 level critical path',
     ],
     category: 'hardware',
     githubUrl: 'https://github.com/SiddharthaG09/rv32i-core',
@@ -57,9 +58,9 @@ export const projects: Project[] = [
     slug: 'axi-dma-dv',
     name: 'axi-dma-dv',
     status: 'complete',
-    tagline: 'DV bench that found 7 real RTL bugs, then proved its CDC with formal',
+    tagline: 'A DV bench that found 7 real RTL bugs, then proved the CDC with formal',
     description:
-      'A UVM-architecture verification environment (pyuvm + cocotb) for a dual-clock, two-channel DMA engine, plus SymbiYosys formal proofs and a 51-mutant mutation campaign that scores the bench itself. The bench found 7 real RTL bugs, including a CSR decode aliasing hole that simulation missed but a spec-side formal property counterexampled in under a second.',
+      'A verification environment for a dual-clock, two-channel DMA engine, built the way real DV teams do it: a pyuvm + cocotb bench with a scoreboard and reference model, SymbiYosys formal proofs on the side, and a 51-mutant mutation campaign to grade the bench itself. It found 7 real RTL bugs, including one that simulation never caught but formal counterexampled in under a second.',
     stack: ['SystemVerilog', 'pyuvm', 'cocotb', 'SymbiYosys', 'Icarus Verilog', 'Python'],
     metrics: [
       { label: 'Regression runs green', value: '480/480' },
@@ -68,10 +69,10 @@ export const projects: Project[] = [
       { label: 'Mutation kill rate (excl. equivalents)', value: '38/46 · 83%' },
     ],
     highlights: [
-      'Async-FIFO CDC prim proved by k-induction (depth 12) under free-running clocks via clk2fflogic, including 2-symbol data integrity with a solver-chosen anyconst slot index',
-      'Mutation campaign of 51 hand-picked RTL mutants scores the bench itself, every survivor triaged: 5 proven equivalent, 3 killable only by formal, 3 invisible without metastability modeling, 2 fairness holes named as future work',
-      'Formal CSR decode property written from the register map (not the RTL) found the bug simulation missed: unaligned addresses aliasing onto channel registers',
-      'Full pyuvm bench: reactive memory slave with backpressure profiles and error injection, scoreboard shadowing the CSR bus against a pytest-verified Python reference model',
+      'The async-FIFO clock crossing is proved by k-induction at depth 12 under free-running clocks, data integrity included',
+      'A 51-mutant campaign grades the bench itself, and every survivor is triaged with a reason: 5 equivalent, 3 formal-only, 3 need metastability modeling, 2 named as future work',
+      'The formal CSR decode property was written from the register map, not the RTL, which is exactly why it caught the aliasing bug simulation missed',
+      'Reactive memory slave with backpressure profiles and error injection, scoreboarded against a pytest-verified Python reference model',
     ],
     category: 'hardware',
     githubUrl: 'https://github.com/SiddharthaG09/axi-dma-dv',
@@ -81,9 +82,9 @@ export const projects: Project[] = [
     slug: 'smolcuda',
     name: 'smolcuda',
     status: 'complete',
-    tagline: 'CUDA-style LLM inference kernels on a hand-built CPU emulator',
+    tagline: 'LLM inference in the CUDA model, on a CPU emulator I built first',
     description:
-      'A transformer inference engine for SmolLM2-135M written in the CUDA programming model (grids, blocks, shared memory, __syncthreads__) running on cpuda, a CPU emulator of that execution model built first because no GPU was available. Kernels cover tiled GEMM, online softmax, fused flash-style attention, RoPE, GQA, and ring/paged KV caches.',
+      'A transformer inference engine for SmolLM2-135M written in the CUDA programming model: grids, blocks, shared memory, __syncthreads__. I had no GPU on hand, so I first built cpuda, a CPU emulator of that execution model, then wrote the kernels on top: tiled GEMM, online softmax, fused flash-style attention, RoPE, GQA, and ring and paged KV caches.',
     stack: ['C++20', 'CUDA programming model', 'CMake', 'GoogleTest', 'Python'],
     metrics: [
       { label: 'Prefill, threaded C++ path, 8 threads', value: '453 tok/s' },
@@ -92,10 +93,10 @@ export const projects: Project[] = [
       { label: 'GoogleTest cases via ctest', value: '175' },
     ],
     highlights: [
-      'cpuda emulator with two engines: serial for sync-free kernels, and a barrier engine running one OS thread per logical CUDA thread with a std::barrier at every __syncthreads(), validated by a kernel that provably fails under any cheated barrier',
-      'Fused flash-style attention walks K/V in tiles with online softmax and never materializes the score matrix, and matches the naive oracle bit-for-bit',
-      'Three-link correctness chain: kernels vs scalar references, kernel-built forward vs an independent C++ path, and that path vs committed PyTorch golden logits with token-for-token greedy decode parity',
-      'From-scratch byte-level BPE tokenizer, safetensors loader, and vLLM-style paged KV cache with freelist allocator. The only external dependency is GoogleTest',
+      'cpuda runs one OS thread per CUDA thread with a real barrier at every __syncthreads(), validated by a kernel that provably fails if the barrier cheats',
+      'The fused attention never materializes the score matrix and still matches the naive oracle bit for bit',
+      'Three-link parity chain: kernels vs scalar references, the kernel forward vs an independent C++ path, and that path vs PyTorch golden logits on real weights, token for token',
+      'Tokenizer, safetensors loader, and JSON parser all from scratch. The only dependency in the build is GoogleTest.',
     ],
     category: 'systems',
     githubUrl: 'https://github.com/SiddharthaG09/smolcuda',
@@ -105,9 +106,9 @@ export const projects: Project[] = [
     slug: 'logitscope',
     name: 'logitscope',
     status: 'complete',
-    tagline: 'An oscilloscope for transformers: watch a local LLM think, token by token',
+    tagline: 'Run a small LLM locally and watch it think, token by token',
     description:
-      'A hand-rolled generation loop (explicit KV cache, unit-tested sampling) runs SmolLM2 or Qwen3 on Apple MPS with forward hooks capturing logit-lens, attention, and residual-stream state per token. Frames stream over a custom binary WebSocket protocol to a Canvas2D frontend with an entropy-colored token stream, logit-lens waterfall, attention ribbons, and a fork explorer that branches generation from any rejected candidate.',
+      'An oscilloscope for transformers. A hand-rolled generation loop runs SmolLM2 or Qwen3 on Apple MPS with hooks capturing logit-lens, attention, and residual-stream state for every token, streamed over a custom binary WebSocket protocol into a canvas UI: an entropy-colored token stream, a logit-lens waterfall, attention ribbons, and a fork explorer that branches generation from any token the model almost picked.',
     stack: ['PyTorch (MPS)', 'FastAPI', 'WebSockets', 'React', 'TypeScript', 'Canvas2D', 'Playwright'],
     metrics: [
       { label: 'Scrub-back: LRU hit vs recompute', value: '354× faster' },
@@ -116,10 +117,10 @@ export const projects: Project[] = [
       { label: 'Tests across pytest, vitest, Playwright', value: '206' },
     ],
     highlights: [
-      "Hand-rolled generation loop that owns the KV cache: model.generate() bypassed so capture hooks, forced tokens for forking, and per-token streaming all work",
-      "Logit-lens waterfall: forward hooks on every decoder layer decode each layer's intermediate guess via the model's final norm + unembedding",
-      'Custom wire protocol: JSON control frames plus binary f16+gzip tensor frames with byte-deterministic encoding, cutting a token from 6,137 B to 1,182 B',
-      'Record/replay mode logs every WebSocket byte to JSONL and replays with no torch import, so the Playwright e2e drives the full UI against a committed recording, zero downloads',
+      'I bypassed model.generate() and own the KV cache myself, so capture hooks, forced tokens, and per-token streaming all just work',
+      'The wire protocol is binary f16 plus gzip, byte-deterministic, and cuts a token from 6,137 B to 1,182 B',
+      'Scrubbing back through history is a 1.3 ms cache lookup instead of a 468 ms recompute',
+      'Record/replay logs every WebSocket byte, so the full UI e2e runs against a committed recording with no model weights at all',
     ],
     category: 'fullstack',
     githubUrl: 'https://github.com/SiddharthaG09/logitscope',
@@ -129,9 +130,9 @@ export const projects: Project[] = [
     slug: 'cortex-m-rtos',
     name: 'cortex-m-rtos',
     status: 'complete',
-    tagline: 'Preemptive RTOS: 13-instruction context switch, O(1) scheduler, PI mutexes',
+    tagline: 'A preemptive RTOS from scratch: 13-instruction context switch, O(1) scheduler',
     description:
-      'A preemptive RTOS kernel for ARM Cortex-M3 written from scratch in C and ARMv7-M assembly, running on QEMU with no hardware required. Hand-written PendSV/SVC context switch, an O(1) CLZ-bitmap scheduler with 32 priority levels, and priority-inheritance mutexes with transitive donation, demonstrated live with PI on vs off on real UART output.',
+      'A preemptive RTOS kernel for ARM Cortex-M3, written from scratch in C and ARMv7-M assembly and run on QEMU so nobody needs hardware to try it. The context switch is 13 instructions, the scheduler picks the highest-priority task with a single CLZ, and the mutexes do priority inheritance, demonstrated live by building the same test with PI on and off and comparing the UART output.',
     stack: ['C', 'ARMv7-M ASM', 'Cortex-M3', 'QEMU', 'arm-none-eabi-gcc'],
     metrics: [
       { label: 'Steady-state context switch (PendSV)', value: '13 instructions' },
@@ -140,9 +141,9 @@ export const projects: Project[] = [
       { label: 'Scheduler pick, any task count', value: 'O(1) via CLZ' },
     ],
     highlights: [
-      'The 13-instruction switch is counted from actual disassembly by a script, so the number cannot drift from the code',
-      'Priority inheritance with transitive donation across ownership chains, verified side-by-side against the same kernel built with PI off',
-      'Two-layer test strategy split at the architecture boundary: host units against a mock port, integration asserted on captured UART marker sequences',
+      'The 13-instruction count comes from a script that reads the actual disassembly, so it can never drift from the code',
+      'Priority inheritance donates transitively across ownership chains, and the PI-off build shows exactly what goes wrong without it',
+      'Kernel logic is unit-tested on the host against a mock port layer; integration tests boot real ELFs in QEMU and assert on UART markers',
     ],
     category: 'embedded',
     githubUrl: 'https://github.com/SiddharthaG09/cortex-m-rtos',
@@ -152,9 +153,9 @@ export const projects: Project[] = [
     slug: 'lsm-kv',
     name: 'lsm-kv',
     status: 'complete',
-    tagline: 'Crash-safe LSM-tree storage engine, proven by byte-level fault injection',
+    tagline: 'A crash-safe LSM-tree store in Rust, proven by byte-level fault injection',
     description:
-      'An embedded LSM-tree key-value store in Rust with zero runtime dependencies: CRC-32 and Bloom filter implemented from scratch. Every I/O call goes through a pluggable storage trait, enabling a fault-injection backend that truncates the WAL at every byte boundary near record edges and simulates power loss mid-rename.',
+      'An LSM-tree key-value store in Rust with zero runtime dependencies, CRC-32 and Bloom filter included. All I/O goes through a storage trait, which lets a fault-injection backend truncate the write-ahead log at every single byte boundary and simulate power loss mid-rename. The store has to come back consistent every time.',
     stack: ['Rust', 'proptest', 'criterion'],
     metrics: [
       { label: 'Measured write amplification', value: '2.38×' },
@@ -163,9 +164,9 @@ export const projects: Project[] = [
       { label: 'Runtime dependencies', value: '0' },
     ],
     highlights: [
-      'Systematic crash testing: WAL truncated at every byte boundary near record edges: no panics, synced writes survive, prefix consistency holds',
-      'Atomic MANIFEST swap via write-then-rename, with recovery that handles interrupted renames by comparing sequence numbers',
-      'Property-based model testing against a BTreeMap reference found two real bugs during development, including a BTreeMap::range panic on inverted scan bounds',
+      'Crash testing is systematic, not vibes: every byte-boundary truncation near a record edge must recover with no panics and no lost synced writes',
+      'The MANIFEST swaps atomically via write-then-rename, and recovery handles the rename being interrupted',
+      'Property tests against a BTreeMap model found two real bugs during development, including a range panic on inverted scan bounds',
     ],
     category: 'systems',
     githubUrl: 'https://github.com/SiddharthaG09/lsm-kv',
@@ -175,9 +176,9 @@ export const projects: Project[] = [
     slug: 'gridlock',
     name: 'gridlock',
     status: 'complete',
-    tagline: 'Place-and-route from scratch: FM bisection, annealing, PathFinder, Elmore STA',
+    tagline: 'Place-and-route from scratch: partitioning, annealing, PathFinder, STA',
     description:
-      'A place-and-route flow for gate-level netlists in C++20 with no EDA libraries: FM-driven recursive bisection, VPR-style adaptive simulated annealing, tetris legalization, PathFinder global routing with negotiated congestion, Elmore parasitics, and static timing analysis feeding net weights back into placement.',
+      'A place-and-route flow for gate-level netlists in C++20 with no EDA libraries. Fiduccia–Mattheyses partitioning drives recursive bisection, a VPR-style annealer refines it, tetris legalization makes it legal, PathFinder routes it with negotiated congestion, and an Elmore-delay STA feeds timing back into placement.',
     stack: ['C++20', 'CMake', 'GoogleTest'],
     metrics: [
       { label: 'ISCAS-85 benches routed, zero overflow', value: '11/11' },
@@ -186,9 +187,9 @@ export const projects: Project[] = [
       { label: 'Tests passing', value: '117' },
     ],
     highlights: [
-      'Full Fiduccia–Mattheyses implementation (gain buckets, cell locking, best-prefix rollback) driving recursive bisection, then a VPR-style adaptive annealer refines on the site grid',
-      "PathFinder-style negotiated congestion: on c880's raw bisection placement squeezed to capacity 8, overflow negotiates down 20→11→8→4→1→0 over six rip-up rounds",
-      'Deterministic everywhere: every stochastic stage takes a seed, and a golden regression runs the full flow on all 11 benches against checked-in numbers',
+      'The FM partitioner is the real algorithm: gain buckets, cell locking, best-prefix rollback',
+      "Squeeze c880's raw bisection placement to capacity 8 and you can watch PathFinder negotiate the overflow down 20, 11, 8, 4, 1, 0",
+      'Every stochastic stage takes a seed, and a golden regression runs the whole flow on all 11 benches against checked-in numbers',
     ],
     category: 'hardware',
     githubUrl: 'https://github.com/SiddharthaG09/gridlock',
@@ -198,9 +199,9 @@ export const projects: Project[] = [
     slug: 'chipshop',
     name: 'chipshop',
     status: 'complete',
-    tagline: 'Byte-pipeline puzzle game on a deterministic, double-buffered logic simulator',
+    tagline: 'A circuit puzzle game on a deterministic logic simulator',
     description:
-      'A Zachtronics-style browser puzzle game about soldering byte pipelines on a grid: placements compile to a netlist with single-driver enforcement, then run in double-buffered read/commit ticks so signals move exactly one cell per tick. The interactive browser run and the headless CI checker are the same step loop, so a win in the UI reproduces tick-for-tick in tests.',
+      'A Zachtronics-style browser puzzle game about soldering byte pipelines onto a grid. Placements compile into a wire netlist with short-circuit detection, then run in double-buffered ticks so signals move exactly one cell per tick, every time. The browser game and the headless test runner share the same simulation loop, so a win in the UI reproduces tick for tick in CI.',
     stack: ['TypeScript', 'Canvas', 'Vite', 'Vitest', 'fast-check', 'Playwright'],
     metrics: [
       { label: 'Vitest units + Playwright e2e', value: '203 + 9' },
@@ -208,9 +209,9 @@ export const projects: Project[] = [
       { label: 'Share code, gzipped into a URL fragment', value: '79–108 chars' },
     ],
     highlights: [
-      'Netlist compiler flood-fills wire cells into single-driver nets, reports short circuits with every offending cell, and derives per-cell delay from BFS distance',
-      'Double-buffered tick semantics make an 8-tick register feedback loop in the finale work with zero special-casing',
-      'fast-check properties (compile idempotence, determinism) plus golden tests that pin the exact binary/gzip/base64url encoding of every reference solution',
+      'The netlist compiler flood-fills wire nets, enforces one driver per net, and reports every offending cell on a short',
+      'Double-buffered ticks make an 8-tick feedback loop in the finale work with zero special-casing',
+      'Solutions serialize to 79 to 108 character share codes: binary layout, gzipped, base64url, small enough for a URL',
     ],
     category: 'fullstack',
     githubUrl: 'https://github.com/SiddharthaG09/chipshop',
@@ -220,19 +221,19 @@ export const projects: Project[] = [
     slug: 'neetcode-tracker',
     name: 'neetcode-tracker',
     status: 'complete',
-    tagline: 'FSRS-4.5 spaced-repetition scheduler driving a practice tracker',
+    tagline: 'A practice tracker scheduled by a spaced-repetition algorithm I implemented myself',
     description:
-      'A full-stack practice tracker whose core is a from-scratch implementation of the FSRS-4.5 spaced-repetition algorithm (recall stability, post-lapse stability, and difficulty mean-reversion with the 19 published weights) as a pure typed Python module. FastAPI + JWT backend, strict-TypeScript React frontend with a hand-built SVG forecast chart and heatmap. Zero chart or UI libraries.',
-    stack: ['Python', 'FastAPI', 'React 18', 'TypeScript', 'SQLite', 'Playwright'],
+      'A NeetCode-150 practice tracker built around FSRS-4.5, the spaced-repetition algorithm, implemented from the published equations with all 19 default weights. A FastAPI backend schedules each problem to the day it actually needs review, and a strict-TypeScript React frontend renders the review flow and a stats dashboard where every chart is hand-drawn SVG. No chart libraries anywhere.',
+    stack: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'SQLite', 'Playwright'],
     metrics: [
       { label: 'Automated tests across three layers', value: '96' },
       { label: 'FSRS-4.5 weights implemented', value: '19' },
       { label: 'Problems scheduled by the algorithm', value: '150' },
     ],
     highlights: [
-      'FSRS-4.5 written from the published update equations as a dependency-free module with 36 unit and property tests',
-      'Review flow surfaces the FSRS-predicted next interval on each rating button before you answer',
-      'SVG due-load forecast chart and 26-week heatmap built in raw CSS grid, no chart libraries',
+      'FSRS-4.5 lives in a pure, dependency-free Python module with 36 unit and property tests',
+      'After every answer the app shows what your next interval would have been for all four ratings, straight from the algorithm',
+      'The due-load forecast chart and 26-week activity heatmap are raw SVG and CSS grid',
     ],
     category: 'fullstack',
     githubUrl: 'https://github.com/SiddharthaG09/neetcode-tracker',
